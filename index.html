@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauna Silvestre de Bolivia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f0;
+            color: #2c3e2c;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1b5e20;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🌿';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+
+        .header::after {
+            content: '🦜';
+            position: absolute;
+            bottom: 20px;
+            right: 50px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Nav */
+        .nav {
+            background-color: #2e7d32;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: #a5d6a7;
+        }
+
+        /* Main */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Intro */
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro h2 {
+            color: #1b5e20;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Animal Cards */
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .animal-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .animal-card .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .animal-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .animal-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .animal-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #1b5e20;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .animal-info {
+            padding: 25px;
+        }
+
+        .animal-info h3 {
+            color: #1b5e20;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .animal-info .scientific {
+            font-style: italic;
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .animal-info p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .animal-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Stats */
+        .stats-section {
+            background-color: #1b5e20;
+            color: white;
+            padding: 50px 20px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-item .label {
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0d3d10;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .animals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav a {
+                display: inline-block;
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🐾 Fauna Silvestre de Bolivia</h1>
+        <p>Descubre la increíble biodiversidad del corazón de Sudamérica</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#animales">Animales</a>
+        <a href="#estadisticas">Estadísticas</a>
+        <a href="#conservacion">Conservación</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Intro -->
+        <section id="inicio" class="intro">
+            <h2>La Biodiversidad de Bolivia</h2>
+            <p>
+                Bolivia es uno de los países con mayor biodiversidad del mundo. Desde los altos Andes hasta la Amazonía, 
+                pasando por los valles templados y los llanos del Chaco, nuestro país alberga una fauna única y fascinante. 
+                Conoce algunos de los animales más emblemáticos que habitan nuestros ecosistemas.
+            </p>
+        </section>
+
+        <!-- Animals Grid -->
+        <section id="animales" class="animals-grid">
+
+            <!-- Animal 1: Vicuña -->
+            <div class="animal-card">
+                <div class="image-wrapper">
+                    <span class="animal-badge">Altiplano</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/boliviaesturismo.com/d34b6f6317fca50ac8fb85025ab639cb2d92dc2f.jpg" 
+                         alt="Vicuña en el altiplano boliviano">
+                </div>
+                <div class="animal-info">
+                    <h3>🦙 Vicuña</h3>
+                    <p class="scientific">Vicugna vicugna</p>
+                    <p>
+                        La vicuña es un camélido nativo de los Andes centrales. Habita las pampas del altiplano boliviano 
+                        a más de 3,000 metros de altura. Es conocida por su fina lana, considerada una de las más 
+                        valiosas del mundo.
+                    </p>
+                    <div class="animal-tags">
+                        <span class="tag">Endémica</span>
+                        <span class="tag">En peligro</span>
+                        <span class="tag">Altiplano</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animal 2: Jaguar -->
+            <div class="animal-card">
+                <div class="image-wrapper">
+                    <span class="animal-badge">Amazonía</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn0.ecologiaverde.com/62aeb76f622ac590f6d2a2edc467260dc47f696b.jpg" 
+                         alt="Jaguar en la selva boliviana">
+                </div>
+                <div class="animal-info">
+                    <h3>🐆 Jaguar</h3>
+                    <p class="scientific">Panthera onca</p>
+                    <p>
+                        El jaguar es el felino más grande de América y un símbolo de la fauna boliviana. Habita los bosques 
+                        tropicales del norte de Bolivia, especialmente en el Parque Nacional Madidi y la Reserva de 
+                        Biosfera del Beni.
+                    </p>
+                    <div class="animal-tags">
+                        <span class="tag">Carnívoro</span>
+                        <span class="tag">Selva</span>
+                        <span class="tag">Depredador</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animal 3: Oso Andino -->
+            <div class="animal-card">
+                <div class="image-wrapper">
+                    <span class="animal-badge">Yungas</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn0.ecologiaverde.com/6cb9a72538ef57e8b8571137e50294348c1f6040.jpg" 
+                         alt="Oso Andino en los bosques de Bolivia">
+                </div>
+                <div class="animal-info">
+                    <h3>🐻 Oso Andino</h3>
+                    <p class="scientific">Tremarctos ornatus</p>
+                    <p>
+                        También conocido como oso de anteojos, es el único oso nativo de Sudamérica. En Bolivia se encuentra 
+                        en los bosques nublados de los Yungas y los valles interandinos. Es una especie vulnerable que 
+                        necesita protección urgente.
+                    </p>
+                    <div class="animal-tags">
+                        <span class="tag">Vulnerable</span>
+                        <span class="tag">Omnívoro</span>
+                        <span class="tag">Bosques</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animal 4: Aguará Guazú -->
+            <div class="animal-card">
+                <div class="image-wrapper">
+                    <span class="animal-badge">Chaco</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/boliviamia.net/51432448c29b4fa508838617486f8ce1ad80ffbe.jpg" 
+                         alt="Aguará Guazú en el Chaco boliviano">
+                </div>
+                <div class="animal-info">
+                    <h3>🦊 Aguará Guazú</h3>
+                    <p class="scientific">Chrysocyon brachyurus</p>
+                    <p>
+                        El aguará guazú o lobo de crin es un cánido único que habita los pastizales del Chaco boliviano. 
+                        A pesar de su apariencia de zorro, no está emparentado con los zorros ni con los lobos. Es un 
+                        animal solitario y en peligro de extinción.
+                    </p>
+                    <div class="animal-tags">
+                        <span class="tag">Cánido</span>
+                        <span class="tag">Chaco</span>
+                        <span class="tag">En peligro</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animal 5: Tortuga Boliviana -->
+            <div class="animal-card">
+                <div class="image-wrapper">
+                    <span class="animal-badge">Llanos</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.ytimg.com/4a21fe244eab436f455372b6c32f916b66ec5e10.jpg" 
+                         alt="Tortugas en los llanos bolivianos">
+                </div>
+                <div class="animal-info">
+                    <h3>🐢 Tortuga Boliviana</h3>
+                    <p class="scientific">Acanthochelys pallidipectoris</p>
+                    <p>
+                        Las tortugas de los llanos y humedales bolivianos son parte fundamental de los ecosistemas acuáticos. 
+                        Habitan en lagunas, ríos y pantanos de las tierras bajas, contribuyendo al equilibrio de estos 
+                        frágiles ambientes.
+                    </p>
+                    <div class="animal-tags">
+                        <span class="tag">Reptil</span>
+                        <span class="tag">Humedales</span>
+                        <span class="tag">Acuática</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Stats -->
+        <section id="estadisticas" class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">2,900+</div>
+                    <div class="label">Especies de Fauna</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">1,400+</div>
+                    <div class="label">Especies de Aves</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">300+</div>
+                    <div class="label">Especies de Mamíferos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">22</div>
+                    <div class="label">Áreas Protegidas</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conservation -->
+        <section id="conservacion" class="intro">
+            <h2>🌱 Conservación de la Fauna Boliviana</h2>
+            <p>
+                Bolivia cuenta con 22 áreas protegidas que abarcan más de 16 millones de hectáreas. Desde el Parque Nacional 
+                Madidi, uno de los más biodiversos del mundo, hasta la Reserva de Fauna Andina Eduardo Avaroa, nuestro país 
+                trabaja en la protección de especies endémicas y en peligro de extinción. Cada especie es vital para el 
+                equilibrio de nuestros ecosistemas únicos.
+            </p>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Fauna Silvestre de Bolivia</strong></p>
+        <p>Protegiendo la biodiversidad del corazón de Sudamérica</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">© 2026 - Todos los derechos reservados</p>
+    </footer>
+
+</body>
+
+
+</html>
